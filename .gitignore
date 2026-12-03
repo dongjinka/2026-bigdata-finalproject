@@ -1,0 +1,12 @@
+.venv/
+data/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+.env
+.DS_Store
+# 제안서(실명/학번 포함): 공개 여부 확인 전까지 제외
+0. proposal/

@@ -57,7 +57,11 @@ for subset in a.subsets:
                  .select(F.col("s")[0].alias("utt_id"), F.col("s")[1].alias("text")))
 
         # 전사 테이블은 작으므로 broadcast join → 오디오 바이트는 셔플되지 않음
-        out = audio.join(F.broadcast(trans), "utt_id", "left")
+        out = (audio.join(F.broadcast(trans), "utt_id", "left")
+               .select("dataset", "subset", "utt_id", "speaker_id", "format", "n_bytes", "audio", "text",
+                       F.lit("en").alias("lang"),            # 데이터셋 간 공통 스키마
+                       F.lit(None).cast("double").alias("src_duration"),
+                       F.lit(None).cast("double").alias("src_dnsmos")))
         (out.write.mode("overwrite")
          .option("partitionOverwriteMode", "dynamic")
          .partitionBy("dataset", "subset").parquet(a.out))

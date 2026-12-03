@@ -35,7 +35,11 @@ def get_spark(app: str, master: str | None = None, driver_memory: str = "12g", *
          # 오디오 바이트는 행당 수백 KB → 기본값(10000행)이면 Arrow 배치가 수 GB가 됨
          .config("spark.sql.execution.arrow.maxRecordsPerBatch", "64")
          .config("spark.sql.parquet.compression.codec", "zstd")
-         .config("spark.ui.showConsoleProgress", "false"))
+         .config("spark.ui.showConsoleProgress", "false")
+         # 메모리 압박 시 간헐적으로 멈추는 태스크 대비: 느린 태스크를 다른 코어에서 복제 실행
+         .config("spark.speculation", "true")
+         .config("spark.speculation.multiplier", "4")
+         .config("spark.speculation.quantile", "0.75"))
     for k, v in conf.items():
         b = b.config(k.replace("__", "."), v)
     spark = b.getOrCreate()

@@ -1,4 +1,4 @@
-# VoxSieve
+# 2026-bigdata-finalproject
 
 > Spark 기반 대규모 음성 학습 데이터 큐레이션 파이프라인 — 품질 태깅 · 중복/화자 편중 분석 · 합성음 탐지
 
